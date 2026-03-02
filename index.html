@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>List of Players</title>
+	<style>
+body {font-family: Arial, Helvetica, sans-serif;}
+
+h1 {
+  text-align: center;
+}
+
+body {
+  background: linear-gradient(135deg,#fceabb,#f8b500);
+}
+
+.nav-top{
+position:absolute;
+top:20px;
+right:30px;
+}
+.nav-top a{
+text-decoration:none;
+padding:8px 16px;
+border-radius:20px;
+margin-left:8px;
+background:#fff3cd;
+color:#5D4A00;
+font-weight:600;
+}
+.card{
+border:none;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+.form-control{
+border-radius:10px;
+border:1px solid #fbc02d;
+}
+.btn-custom{
+background:#fbc02d;
+color:white;
+border-radius:10px;
+border:none;
+}
+.btn-custom:hover{
+background:#f9a825;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#myInput {
+  background-image: url('/css/searchicon.png');
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+
+}
+
+#myUL {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#myUL li a {
+  border: 1px solid #ddd;
+  margin-top: -1px; /* Prevent double borders */
+  background-color: #f6f6f6;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 18px;
+  color: black;
+  display: block
+}
+
+#myUL li a:hover:not(.header) {
+  background-color: #eee;
+}
+
+#myImg {
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+
+}
+
+#myImg:hover {opacity: 0.7;}
+
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+
+}
+
+/* Modal Content (image) */
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+}
+
+/* Caption of Modal Image */
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  height: 150px;
+}
+
+/* Add Animation */
+.modal-content, #caption {  
+  -webkit-animation-name: zoom;
+  -webkit-animation-duration: 0.6s;
+  animation-name: zoom;
+  animation-duration: 0.6s;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+@-webkit-keyframes zoom {
+  from {-webkit-transform:scale(0)} 
+  to {-webkit-transform:scale(1)}
+}
+
+@keyframes zoom {
+  from {transform:scale(0)} 
+  to {transform:scale(1)}
+}
+
+/* The Close Button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 100% Image Width on Smaller Screens */
+@media only screen and (max-width: 700px){
+  .modal-content {
+    width: 100%;
+  }
+
+
+}
+</style>
+</head>
+<body>
+
+  <div class="nav-top">
+<a href="index3.html">Sign Up</a>
+<a href="index4.html">Team Checker</a>
+<a href="index.html">Players</a>
+</div>
+
+	<h1>Intramurals Top Players of 2026</h1>
+
+<img id="myImg" src="https://cmsv2-assets.apptegy.net/uploads/25447/file/3980364/a15a04cf-133a-479b-a49c-9d068faff402.jpeg" alt="Intramurals Poster" style="width:100%;max-width:300px;">
+
+<!-- The Modal -->
+<div id="myModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="img01">
+  <div id="caption"></div>
+</div>
+
+<input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for INTRAMS names.." title="Type in a name">
+
+<ul id="myUL">
+  <li><a href="#">Linda Walker Exam</a></li>
+  <li><a href="#">Karla Karla Estrada Estrada</a></li>
+
+  <li><a href="#">Maja Salvador Keratin</a></li>
+  <li><a href="#">Alvin Aragon Crashout</a></li>
+
+  <li><a href="#">Coco Martin Deodorant</a></li>
+  <li><a href="#">Kim Chiu UPD</a></li>
+  <li><a href="#">Kris Bernal Gupit</a></li>
+</ul>
+
+<script>
+function myFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+}
+
+// Get the modal
+var modal = document.getElementById("myModal");
+
+// Get the image and insert it inside the modal - use its "alt" text as a caption
+var img = document.getElementById("myImg");
+var modalImg = document.getElementById("img01");
+var captionText = document.getElementById("caption");
+img.onclick = function(){
+  modal.style.display = "block";
+  modalImg.src = this.src;
+  captionText.innerHTML = this.alt;
+}
+
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() { 
+  modal.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
